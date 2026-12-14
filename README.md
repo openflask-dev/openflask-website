@@ -38,7 +38,7 @@ two ways to run it, the recipes and the closing call to action.
 
 Its container always has the screenshot's proportions, so nothing moves. Until the fonts and the first screenshot have
 loaded (1.5 seconds at most, 3 seconds if the script fails), the frame is hidden; it is then shown solid black, and the
-screenshot fades in inside it. Nothing else on the page is held back or hidden.
+screenshot fades in inside it over about two seconds. Nothing else on the page is held back or hidden.
 
 ## SEO
 
