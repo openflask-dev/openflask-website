@@ -198,3 +198,6 @@ td:first-child b { display: block; font-weight: 550; color: var(--text); }
 td:first-child small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--muted); }
 th:first-child, td:first-child { width: 28%; }
 @media (max-width: 760px) { td:first-child small { display: none; } }
+/* a link inside running text */
+.in-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 3px; }
+.in-link:hover { text-decoration-color: currentColor; }
