@@ -150,7 +150,7 @@ table{font-size:17px}thead th{font-size:18px}thead th small,td:first-child small
 /* a section heading with no text beside it takes the whole width, so it breaks only where it does not fit */
 .head > h2:only-child{grid-column:1 / -1}
 /* The dashboard's frame is there from the first paint, solid black, already in its place in the hero (glide.js runs right after the section); its heading fades in once the fonts are in; the screenshot then fades in inside the frame. Nothing else on the page is held back. */
-.dashshow .head{transition:opacity 1.8s ease}
+.dashshow .head{transition:opacity .9s ease}
 .glide-wait .dashshow .head{opacity:0}
 @media(prefers-reduced-motion:reduce){.dashshow .head{transition:none}}
 /* the Self-managed card wears the closing band's background ("Give your team one way to work with coding agents") */

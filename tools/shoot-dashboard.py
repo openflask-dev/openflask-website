@@ -5,7 +5,7 @@ the tabs in the image clickable. Run it again whenever the dashboard changes:
     python3 tools/shoot-dashboard.py            (the product repository is expected at ../openflask, built)
     PRODUCT_DIR=/path/to/openflask python3 tools/shoot-dashboard.py
 
-Writes assets/img/dashboard/<tab>.webp and assets/js/dashboard-tabs.js. Needs google-chrome and Pillow.
+Writes assets/img/dashboard/<tab>.webp (2x) and <tab>-1440.webp (1x), and assets/js/dashboard-tabs.js. Needs google-chrome and Pillow.
 """
 import json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 from PIL import Image
@@ -50,7 +50,9 @@ try:
             steps = [{'eval': CLEAN}, {'wait': 4000}, {'at': CHAT_ROW}, {'wait': 5000}] if view == 'chat' else [{'eval': CLEAN}, {'wait': 2500}]
             subprocess.run(['node', os.path.join(HERE, 'cdp-shot.mjs'), f'http://127.0.0.1:{PORT}/?mock#{view}', png,
                             str(W), str(H), str(SCALE), json.dumps(steps + [{'eval': CLEAN}])], check=True, timeout=180)
-            Image.open(png).convert('RGB').save(os.path.join(OUT, view + '.webp'), 'WEBP', quality=88, method=6)
+            full = Image.open(png).convert('RGB')
+            full.save(os.path.join(OUT, view + '.webp'), 'WEBP', quality=88, method=6)
+            full.resize((1440, 765), Image.LANCZOS).save(os.path.join(OUT, view + '-1440.webp'), 'WEBP', quality=82, method=6)  # for screens that show it at 1x
             print('shot', view)
     dom = chrome(page('live', CLEAN + RECTS), '--dump-dom')
     rects = json.loads(re.search(r'<pre id="tabrects">(.*?)</pre>', dom, re.S).group(1).replace('&amp;', '&'))

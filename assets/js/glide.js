@@ -5,7 +5,7 @@
 {
 // What the first view waits for before it is shown: the fonts and, on a screen that shows it, the first dashboard screenshot
 // (at most 1.5 seconds), so the page fades in whole and nothing arrives after it.
-const reveal=()=>{document.documentElement.classList.remove('glide-wait');requestAnimationFrame(()=>requestAnimationFrame(()=>{const s=document.querySelector('.dash-shot');if(s){s.classList.add('shown');setTimeout(()=>s.classList.add('settled'),2400)}}))};
+const reveal=()=>{document.documentElement.classList.remove('glide-wait');requestAnimationFrame(()=>requestAnimationFrame(()=>{const s=document.querySelector('.dash-shot');if(s){s.classList.add('shown');setTimeout(()=>s.classList.add('settled'),1200)}}))};
 const firstView=()=>{
  const img=document.querySelector('.dash-shot img'), wide=!matchMedia('(max-width: 760px)').matches;
  const parts=[document.fonts?.ready??Promise.resolve(),wide&&img?(img.decode?img.decode():Promise.resolve()).catch(()=>{}):Promise.resolve()];

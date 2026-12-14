@@ -34,11 +34,19 @@ two ways to run it, the recipes and the closing call to action.
 - `assets/fonts/` — Geist and Geist Mono, with the licence. `assets/logos/` — brand icons from Simple Icons (CC0); the marks
   belong to their companies.
 
+## Build
+
+The page loads one stylesheet and one script from `assets/dist/` (hashed names, cached for a year), and the small script that
+places the dashboard is inlined in `index.html`, so it runs before the first paint. They are made from `assets/css/*.css` and
+`assets/js/*.js`. After changing any of those, run `python3 tools/build.py` (Python only, nothing to install) and commit the
+result. The dashboard screenshots come in two sizes (`<tab>.webp` for 2x screens, `<tab>-1440.webp` for 1x), made by
+`tools/shoot-dashboard.py`. `vercel.json` sets the cache headers.
+
 ## How the dashboard appears
 
 Its container always has the screenshot's proportions, so nothing moves. Until the fonts and the first screenshot have
 loaded (1.5 seconds at most, 3 seconds if the script fails), the frame is hidden; it is then shown solid black, and the
-screenshot fades in inside it over about two seconds. Nothing else on the page is held back or hidden.
+screenshot fades in inside it in under a second. Nothing else on the page is held back or hidden.
 
 ## SEO
 

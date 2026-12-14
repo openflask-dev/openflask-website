@@ -10,12 +10,15 @@ let current='live', timer=0, visible=false, touched=false, front=shot.querySelec
 {const first=front,done=()=>shot.classList.add('loaded');
  if(first.complete&&first.naturalWidth)done();else{first.addEventListener('load',done,{once:true});first.addEventListener('error',done,{once:true});setTimeout(done,8000)}}
 const src=(view)=>`assets/img/dashboard/${view}.webp`;
+const SIZES='(min-width: 1680px) 1600px, 95vw';
+// Each screenshot comes in two sizes, so a screen that shows it at 1x does not download the 2x picture.
+const setSrc=(img,view)=>{img.sizes=SIZES;img.srcset=`assets/img/dashboard/${view}-1440.webp 1440w, assets/img/dashboard/${view}.webp 2880w`;img.src=src(view)};
 // The other tabs load once the section is near, so the page itself is not slowed down.
-const preload=()=>shown.forEach((t)=>{const i=new Image();i.src=src(t.view)});
+const preload=()=>shown.forEach((t)=>{const i=new Image();setSrc(i,t.view)});
 const show=(view)=>{
  if(view===current)return;current=view;
  const t=tabs.find((x)=>x.view===view);
- const next=document.createElement('img');next.src=src(view);next.width=1440;next.height=765;next.alt=`OpenFlask's dashboard, ${t.name} tab.`;
+ const next=document.createElement('img');setSrc(next,view);next.width=1440;next.height=765;next.alt=`OpenFlask's dashboard, ${t.name} tab.`;
  next.className='out';shot.insertBefore(next,nav);
  const swap=()=>{requestAnimationFrame(()=>{next.classList.remove('out');front.classList.add('out');const old=front;front=next;setTimeout(()=>old.remove(),400)})};
  next.decode?next.decode().then(swap,swap):swap();

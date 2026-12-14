@@ -58,19 +58,12 @@
 <!-- Web analytics: page views only, no cookies. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="preload" href="assets/img/dashboard/live.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 761px)">
-<link rel="preload" href="assets/js/glide.js?v=6" as="script">
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/dashboard/live-1440.webp 1440w, assets/img/dashboard/live.webp 2880w" imagesizes="(min-width: 1680px) 1600px, 95vw" fetchpriority="high" media="(min-width: 761px)">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('glide-wait','js');setTimeout(function(){document.documentElement.classList.remove('glide-wait');var s=document.querySelector('.dash-shot');if(s)s.classList.add('shown','settled')},3000)</script>
-<link rel="stylesheet" href="assets/css/site.css?v=8">
-<link rel="stylesheet" href="assets/css/features.css?v=11">
-<link rel="stylesheet" href="assets/css/map.css?v=4">
-<link rel="stylesheet" href="assets/css/dashboard.css?v=4">
-<link rel="stylesheet" href="assets/css/featgrid.css">
-<link rel="stylesheet" href="assets/css/timeline.css?v=3">
-<link rel="stylesheet" href="assets/css/usecases.css?v=5">
-<link rel="stylesheet" href="assets/css/responsive.css?v=4">
+<!-- build:css -->
+<link rel="stylesheet" href="assets/dist/site.5ae6708c26.css">
+<!-- /build:css -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -121,11 +114,46 @@
   <div class="wrap">
     <div class="head"><h2>One environment for all your coding agents</h2><p class="lede">Agentic engineering is where building software with AI naturally leads, and agents deliver the most in a shared environment. OpenFlask orchestrates your organization's agents, with the skills and prompts you choose, into complex pipelines of your own design.</p></div>
     <div class="dash-frame">
-      <div class="dash-shot"><img src="assets/img/dashboard/live.webp" width="1440" height="765" alt="OpenFlask's dashboard, Live tab: tasks on the board in the columns of their pipeline, one waiting for a person." fetchpriority="high"><nav class="dash-tabs" aria-label="Dashboard tabs"></nav></div>
+      <div class="dash-shot"><img src="assets/img/dashboard/live.webp" srcset="assets/img/dashboard/live-1440.webp 1440w, assets/img/dashboard/live.webp 2880w" sizes="(min-width: 1680px) 1600px, 95vw" loading="lazy" width="1440" height="765" alt="OpenFlask's dashboard, Live tab: tasks on the board in the columns of their pipeline, one waiting for a person." fetchpriority="high"><nav class="dash-tabs" aria-label="Dashboard tabs"></nav></div>
     </div>
   </div>
 </section>
-<script src="assets/js/glide.js?v=6"></script>
+<!-- build:glide -->
+<script>{
+const reveal=()=>{document.documentElement.classList.remove('glide-wait');requestAnimationFrame(()=>requestAnimationFrame(()=>{const s=document.querySelector('.dash-shot');if(s){s.classList.add('shown');setTimeout(()=>s.classList.add('settled'),1200)}}))};
+const firstView=()=>{
+ const img=document.querySelector('.dash-shot img'), wide=!matchMedia('(max-width: 760px)').matches;
+ const parts=[document.fonts?.ready??Promise.resolve(),wide&&img?(img.decode?img.decode():Promise.resolve()).catch(()=>{}):Promise.resolve()];
+ return Promise.race([Promise.all(parts),new Promise((r)=>setTimeout(r,1500))])};
+const hero=document.querySelector('.hero'), section=document.querySelector('.dashshow');
+const frame=section?.querySelector('.dash-frame'), heading=section?.querySelector('.head'), note=hero?.querySelector('.note'), header=document.querySelector('.top');
+if(hero&&section&&frame&&heading&&note&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!matchMedia('(max-width: 760px)').matches){
+ let lift=0, until=1, queued=false;
+ const top=()=>header?header.offsetHeight:0;
+ const measure=()=>{
+  const was=frame.style.transform;frame.style.transform='none';
+  const place=frame.getBoundingClientRect().top+scrollY, below=note.getBoundingClientRect().bottom+scrollY+56;
+  const buttons=hero.querySelector('.cta').getBoundingClientRect().bottom+scrollY+20;
+  const title=heading.getBoundingClientRect().top+scrollY;
+  frame.style.transform=was;
+  lift=Math.max(0,place-below,Math.min(place-(innerHeight-110),place-buttons));
+  until=Math.max(lift*1.05+1,title-innerHeight*.45)};
+ const ease=(t)=>t*t*(3-2*t);
+ const move=()=>{
+  queued=false;
+  const done=Math.min(1,Math.max(0,scrollY/until));
+  section.style.setProperty('--lift',(lift*(1-done)).toFixed(1)+'px');
+  hero.style.setProperty('--show',ease(1-Math.min(1,scrollY/(innerHeight*.4))).toFixed(3))};
+ const ask=()=>{if(!queued){queued=true;requestAnimationFrame(move)}};
+ measure();move();
+ addEventListener('scroll',ask,{passive:true});
+ addEventListener('resize',()=>{measure();ask()});
+ const ready=()=>{measure();move();reveal()};
+ firstView().then(ready);
+}
+else firstView().then(reveal);
+}</script>
+<!-- /build:glide -->
 
 <section class="sec std fgrid" id="features">
   <div class="wrap">
@@ -200,12 +228,12 @@
       <p class="lede">You don't have to switch. OpenFlask works with the coding agents and integrations your team already uses, on your own models and keys.</p>
     </div>
     <div class="integ">
-      <div><h4>Code</h4><ul><li><img src="assets/logos/github.svg" alt="">GitHub</li><li class="soon"><img src="assets/logos/gitlab.svg" alt="">GitLab<small>Planned</small></li><li class="soon"><img src="assets/logos/bitbucket.svg" alt="">Bitbucket<small>Planned</small></li></ul></div>
-      <div><h4>Issues</h4><ul><li><img src="assets/logos/github.svg" alt="">GitHub Issues</li><li><img src="assets/logos/linear.svg" alt="">Linear</li><li class="soon"><img src="assets/logos/jira.svg" alt="">Jira<small>Planned</small></li><li class="soon"><img src="assets/logos/notion.svg" alt="">Notion<small>Planned</small></li></ul></div>
-      <div><h4>Agents</h4><ul><li><img src="assets/logos/claude.svg" alt="">Claude Code</li><li><img src="assets/logos/openai.svg" alt="">Codex</li><li><img src="assets/logos/cursor.svg" alt="">Cursor</li><li><img src="assets/logos/opencode.svg" alt="">OpenCode</li></ul></div>
-      <div><h4>Integrations</h4><ul><li class="soon"><img src="assets/logos/slack.svg" alt="">Slack<small>Planned</small></li><li class="soon"><img src="assets/logos/microsoftteams.svg" alt="">Teams<small>Planned</small></li></ul></div>
-      <div><h4>Authentication</h4><ul><li><img src="assets/logos/google.svg" alt="">Google</li><li><img src="assets/logos/github.svg" alt="">GitHub</li><li class="soon"><span class="gen">SSO</span>SAML<small>Planned</small></li><li class="soon"><span class="gen">DIR</span>SCIM<small>Planned</small></li></ul></div>
-      <div><h4>Infrastructure</h4><ul><li><img src="assets/logos/docker.svg" alt="">Docker</li><li><img src="assets/logos/kubernetes.svg" alt="">Kubernetes</li><li><img src="assets/logos/aws.svg" alt="">AWS</li><li class="soon"><img src="assets/logos/googlecloud.svg" alt="">GCP<small>Planned</small></li></ul></div>
+      <div><h4>Code</h4><ul><li><img loading="lazy" decoding="async" src="assets/logos/github.svg" alt="">GitHub</li><li class="soon"><img loading="lazy" decoding="async" src="assets/logos/gitlab.svg" alt="">GitLab<small>Planned</small></li><li class="soon"><img loading="lazy" decoding="async" src="assets/logos/bitbucket.svg" alt="">Bitbucket<small>Planned</small></li></ul></div>
+      <div><h4>Issues</h4><ul><li><img loading="lazy" decoding="async" src="assets/logos/github.svg" alt="">GitHub Issues</li><li><img loading="lazy" decoding="async" src="assets/logos/linear.svg" alt="">Linear</li><li class="soon"><img loading="lazy" decoding="async" src="assets/logos/jira.svg" alt="">Jira<small>Planned</small></li><li class="soon"><img loading="lazy" decoding="async" src="assets/logos/notion.svg" alt="">Notion<small>Planned</small></li></ul></div>
+      <div><h4>Agents</h4><ul><li><img loading="lazy" decoding="async" src="assets/logos/claude.svg" alt="">Claude Code</li><li><img loading="lazy" decoding="async" src="assets/logos/openai.svg" alt="">Codex</li><li><img loading="lazy" decoding="async" src="assets/logos/cursor.svg" alt="">Cursor</li><li><img loading="lazy" decoding="async" src="assets/logos/opencode.svg" alt="">OpenCode</li></ul></div>
+      <div><h4>Integrations</h4><ul><li class="soon"><img loading="lazy" decoding="async" src="assets/logos/slack.svg" alt="">Slack<small>Planned</small></li><li class="soon"><img loading="lazy" decoding="async" src="assets/logos/microsoftteams.svg" alt="">Teams<small>Planned</small></li></ul></div>
+      <div><h4>Authentication</h4><ul><li><img loading="lazy" decoding="async" src="assets/logos/google.svg" alt="">Google</li><li><img loading="lazy" decoding="async" src="assets/logos/github.svg" alt="">GitHub</li><li class="soon"><span class="gen">SSO</span>SAML<small>Planned</small></li><li class="soon"><span class="gen">DIR</span>SCIM<small>Planned</small></li></ul></div>
+      <div><h4>Infrastructure</h4><ul><li><img loading="lazy" decoding="async" src="assets/logos/docker.svg" alt="">Docker</li><li><img loading="lazy" decoding="async" src="assets/logos/kubernetes.svg" alt="">Kubernetes</li><li><img loading="lazy" decoding="async" src="assets/logos/aws.svg" alt="">AWS</li><li class="soon"><img loading="lazy" decoding="async" src="assets/logos/googlecloud.svg" alt="">GCP<small>Planned</small></li></ul></div>
     </div>
   </div>
 </section>
@@ -217,10 +245,10 @@
       <p class="lede">We did not rebuild the wiring. OpenFlask adds the process on top of tools many teams already run.</p>
     </div>
     <div class="arch">
-      <div><img src="assets/logos/temporal.svg" alt=""><h3>Temporal</h3><p>Every task is a durable workflow. It survives restarts, retries what fails and keeps its history.</p></div>
-      <div><img src="assets/logos/opencode.svg" alt=""><h3>Existing harnesses</h3><p>OpenCode runs agents on the server. On a laptop, the agent you already use.</p></div>
-      <div><img src="assets/logos/docker.svg" alt=""><h3>Docker sandboxes</h3><p>A fresh container for each run, with limited network access and only the keys it needs.</p></div>
-      <div><img src="assets/logos/github.svg" alt=""><h3>Your repository</h3><p>The work ends as an ordinary branch and pull request. Nothing proprietary to leave.</p></div>
+      <div><img loading="lazy" decoding="async" src="assets/logos/temporal.svg" alt=""><h3>Temporal</h3><p>Every task is a durable workflow. It survives restarts, retries what fails and keeps its history.</p></div>
+      <div><img loading="lazy" decoding="async" src="assets/logos/opencode.svg" alt=""><h3>Existing harnesses</h3><p>OpenCode runs agents on the server. On a laptop, the agent you already use.</p></div>
+      <div><img loading="lazy" decoding="async" src="assets/logos/docker.svg" alt=""><h3>Docker sandboxes</h3><p>A fresh container for each run, with limited network access and only the keys it needs.</p></div>
+      <div><img loading="lazy" decoding="async" src="assets/logos/github.svg" alt=""><h3>Your repository</h3><p>The work ends as an ordinary branch and pull request. Nothing proprietary to leave.</p></div>
     </div>
   </div>
 </section>
@@ -312,7 +340,7 @@
   <div class="shapes" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 1440 1164" preserveAspectRatio="xMidYMid slice"><polygon points="190,-40 340,-40 -180,1240 -330,1240" fill="url(#i)" stroke="#fff" stroke-opacity=".09"/><polygon points="380,-40 440,-40 -80,1240 -140,1240" fill="url(#i)" stroke="#fff" stroke-opacity=".09"/><polygon points="1500,-40 1690,-40 1170,1240 980,1240" fill="url(#c)" stroke="#fff" stroke-opacity=".09"/><polygon points="1740,-40 1830,-40 1310,1240 1220,1240" fill="url(#v)" stroke="#fff" stroke-opacity=".09"/><polygon points="-20,-40 70,-40 -450,1240 -540,1240" fill="url(#v)" stroke="#fff" stroke-opacity=".09"/><polygon points="1370,-40 1410,-40 890,1240 850,1240" fill="url(#c)" stroke="#fff" stroke-opacity=".09"/></svg></div>
   <div class="wrap">
     <div class="foot-grid">
-      <div><div class="foot-brand"><a class="logo" href="#"><svg><use href="#logo"/></svg>openFlask</a><a class="foot-by" href="https://embleo.net" aria-label="by Embleo"><span>by</span><img src="assets/img/embleo-light.svg" alt="Embleo" width="86" height="13" style="width:86px;height:13px"></a></div><p>The open-source platform that brings every coding agent your team uses under one way of working.</p></div>
+      <div><div class="foot-brand"><a class="logo" href="#"><svg><use href="#logo"/></svg>openFlask</a><a class="foot-by" href="https://embleo.net" aria-label="by Embleo"><span>by</span><img loading="lazy" decoding="async" src="assets/img/embleo-light.svg" alt="Embleo" width="86" height="13" style="width:86px;height:13px"></a></div><p>The open-source platform that brings every coding agent your team uses under one way of working.</p></div>
       <div><h4>Product</h4><ul><li><a href="https://docs.openflask.dev/dashboard/install" target="_blank" rel="noopener">Dashboard</a></li><li><a href="https://docs.openflask.dev/client/install" target="_blank" rel="noopener">CLI Client</a></li><li><a href="https://docs.openflask.dev/backend/overview" target="_blank" rel="noopener">Cloud Backend</a></li><li><a href="#start">Run it yourself</a></li></ul></div>
       <div><h4>Docs</h4><ul><li><a href="https://docs.openflask.dev/introduction" target="_blank" rel="noopener">Introduction</a></li><li><a href="https://docs.openflask.dev/quickstart" target="_blank" rel="noopener">Quick start</a></li><li><a href="https://docs.openflask.dev/config/overview" target="_blank" rel="noopener">Configuration</a></li><li><a href="https://docs.openflask.dev/cookbook/overview" target="_blank" rel="noopener">Cookbook</a></li></ul></div>
       <div><h4>Community</h4><ul><li><a href="https://github.com/embleo/openflask/issues">Issues</a></li><li><a href="https://docs.openflask.dev/dashboard/contributing" target="_blank" rel="noopener">Contributing</a></li><li><a href="https://docs.openflask.dev/faq" target="_blank" rel="noopener">FAQ</a></li></ul></div>
@@ -321,9 +349,8 @@
   </div>
 </footer>
 
-<script src="assets/js/dashboard-tabs.js"></script>
-<script src="assets/js/dashboard.js?v=2"></script>
-<script src="assets/js/checks.js?v=2"></script>
-<script src="assets/js/menu.js"></script>
+<!-- build:js -->
+<script defer src="assets/dist/app.91e93108e8.js"></script>
+<!-- /build:js -->
 </body>
 </html>
