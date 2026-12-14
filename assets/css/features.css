@@ -1,0 +1,163 @@
+/* The feature sections: text on one side, an animation or a screen on the other, text on the left. */
+.feat{padding-top:var(--gap)}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:80px;align-items:center}
+
+.say h2{font-size:clamp(32px,3.6vw,52px)}
+.say p{margin-top:22px;color:var(--muted);font-size:19px}
+.vis{border:1px solid var(--line2);border-radius:18px;background:var(--band);overflow:hidden;min-height:380px;display:flex;flex-direction:column}
+.vis pre{padding:28px 32px;flex:1}
+@keyframes lit{0%,20%{border-color:#8be9fd;background:#1d3440}28%,100%{border-color:var(--line2);background:var(--surface2)}}
+@keyframes wait{0%,45%{border-color:#ffb86c;background:#3a2c1c}52%,100%{border-color:var(--line2);background:var(--surface2)}}
+
+.paths>div+div{margin-top:40px}
+.paths h4{margin-bottom:14px;font-size:15px;font-weight:550;color:var(--muted)}
+.paths p{margin-top:12px;font-size:14px;color:var(--faint)}
+
+@media(max-width:1000px){.feat .wrap{grid-template-columns:minmax(0,1fr);gap:36px}}
+
+/* Text rhythm: a light headline of a few words, then two or three short paragraphs in a narrow column. */
+.feat .wrap{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:96px}
+
+.say h2,.flowmap .head h2{font-size:clamp(34px,3.3vw,48px);font-weight:380;line-height:1.14;letter-spacing:-.022em}
+.say p,.flowmap .head .body p{margin-top:16px;font-size:18.5px;font-weight:350;line-height:1.7;color:#b4bacd}
+.say h2+p,.flowmap .head h2+.body p:first-child{margin-top:28px}
+.flowmap .head{display:block;max-width:620px}
+@media(max-width:1000px){.feat .wrap{grid-template-columns:minmax(0,1fr);gap:36px}}
+
+/* Size: large type and one feature to a screen. Everything below the hero. */
+:root{--gap:clamp(140px,13vw,240px)}
+.feat{padding-top:0;margin-top:var(--gap)}
+.feat .wrap{grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:88px}
+.say h2,.flowmap .head h2,.head h2{font-size:clamp(40px,4.7vw,68px);line-height:1.1}
+.say p,.flowmap .head .body p,.head .lede{font-size:clamp(19px,1.65vw,23px);line-height:1.7;margin-top:22px}
+.say h2+p,.flowmap .head h2+.body p:first-child{margin-top:36px}
+.flowmap .head{max-width:820px}
+.vis,.slot{min-height:620px}
+.vis pre{font-size:19px;line-height:2;padding:44px 40px}
+.paths>div+div{margin-top:64px}.paths h4{font-size:19px;margin-bottom:20px}.paths p{font-size:16px;margin-top:18px}
+.flowmap .frame text.t{font-size:20px}.flowmap .tabs button,.flowmap .pause button{font-size:16px}
+/* integrations, parts, plans, comparison, footer */
+.integ h4{font-size:17px}.integ li{font-size:18px}.integ li.soon small{font-size:13px}
+.arch h3{font-size:25px}.arch p{font-size:19px}
+.plan h3{font-size:34px}.plan>p,.plan ul{font-size:20px}
+table{font-size:17px}thead th{font-size:18px}thead th small,td:first-child small{font-size:15px}.y,.h,.n{font-size:16.5px}
+.final p{font-size:22px}
+.foot-grid{font-size:18px}.foot h4{font-size:16px}.foot-base{font-size:16px}
+@media(max-width:1100px){.feat .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.vis,.slot{min-height:440px}}
+
+/* The four sections below the features use the same type as the features. Layout is theirs. */
+.std{font-family:var(--sans)}
+.std .head h2{font-size:clamp(40px,4.7vw,68px);font-weight:380;line-height:1.1;letter-spacing:-.022em}
+.std .head .lede{font-size:clamp(19px,1.65vw,23px);font-weight:350;line-height:1.7;color:#b4bacd;margin-top:0}
+/* titles inside them */
+.std .arch h3,.std .plan h3{font-size:26px;font-weight:450;line-height:1.3;letter-spacing:-.015em}
+.std .integ h4,.std tr.group th{font-size:17px;font-weight:450}
+.std thead th{font-size:18px;font-weight:450}
+.std td:first-child b{font-size:18px;font-weight:450}
+.std .plan .price{font-size:clamp(40px,4.7vw,68px);font-weight:380;letter-spacing:-.022em}
+/* text inside them */
+.std .arch p,.std .plan>p,.std .plan ul,.std .integ li{font-size:19px;font-weight:350;line-height:1.7}
+.std .arch p{color:#b4bacd}.std .plan:not(.light)>p{color:#b4bacd}
+.std td{font-size:17px;font-weight:350}
+.std td:first-child small,.std thead th small{font-size:15px;font-weight:350;line-height:1.5}
+.std .y,.std .h,.std .n{font-size:17px;font-weight:450}
+.std .integ li.soon small,.std .later{font-family:var(--sans);font-size:14px;font-weight:450}
+.std .btn{font-weight:550;font-size:17px}
+@media(max-width:760px){.std .arch p,.std .plan>p,.std .plan ul,.std .integ li{font-size:17px}.std td,.std .y,.std .h,.std .n{font-size:14px}.std td:first-child b{font-size:14px}}
+
+/* the window frame and tab bar the page's panels share (board list, pipeline map and checks) */
+.cli-title{position:relative;display:flex;gap:8px;align-items:center;flex:0 0 42px;padding:0 16px;background:#1b1e29;border-bottom:1px solid #000}
+.cli-title i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.cli-title i:nth-child(2){background:#febc2e}.cli-title i:nth-child(3){background:#28c840}
+.cli-title span{position:absolute;left:50%;transform:translateX(-50%);font-size:15px;color:var(--muted);white-space:nowrap}
+/* the task panel: the dashboard's job panel for one task, in the dashboard's colours and proportions */
+.gates{display:flex;flex-direction:column;height:620px;border:1px solid rgba(255,255,255,.18);border-radius:12px;overflow:hidden;background:#1a1c24;color:#e4e5ea}
+.gates .panel-job{flex:1;min-height:0;display:flex;flex-direction:column}
+.dtop{padding:16px 22px 14px;border-bottom:1px solid #2b2e3b}
+.dtop .num{display:block;font:12.5px var(--mono);color:#a0a5b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtop h4{margin:6px 0 0;font-size:18px;font-weight:600}
+.dbody{flex:1;min-height:0;padding:14px 18px 0;display:flex;flex-direction:column;gap:8px}
+.runbar{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid #2b2e3b;border-left:3px solid #8be9fd;border-radius:8px;background:#20222c;font-size:14px;transition:border-color .3s}
+.runbar.pass{border-left-color:#50fa7b}.runbar b{flex:1;font-weight:600}
+.runbar .n{font:600 11px var(--mono);text-transform:uppercase;color:#5b6075}.runbar .status{font:12.5px var(--mono);color:#a0a5b8}
+.dsteps{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:#3a3f4c transparent}
+.dsteps>*{flex:none}
+.dstep{border:1px solid #2b2e3b;border-radius:10px;background:#20222c;padding:9px 14px;animation:dstep-in .3s ease-out}
+.dstep.pending{border-style:dashed;border-color:rgba(139,233,253,.45);background:none}
+@keyframes dstep-in{from{opacity:0;transform:translateY(4px)}}
+.dhead{display:flex;align-items:center;gap:8px}
+.dhead b{font-size:14px;font-weight:600}.dhead .role{font:12px var(--mono);color:#868ba0}
+.dhead .verdict{margin-left:auto;min-width:84px;text-align:center;font:600 11px var(--mono);text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.dhead time{flex:none;font:12px var(--mono);color:#868ba0;min-width:62px;text-align:right}
+.verdict.pass{color:#50fa7b;background:rgba(80,250,123,.14)}.verdict.fail{color:#ff6e6e;background:rgba(255,85,85,.18)}
+.verdict.run{color:#8be9fd;background:rgba(139,233,253,.1);text-transform:none;animation:dstep-breathe 1.4s ease-in-out infinite}
+@keyframes dstep-breathe{50%{opacity:.5}}
+.said{margin-top:5px;font-size:13.5px;color:#c3c6d1;overflow-wrap:anywhere}
+.ev{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:3px;font:11.5px var(--mono);color:#6b7088}
+.ev span::before{content:"· "}
+.dready{display:grid;gap:3px;padding:11px 14px;border:1px solid rgba(80,250,123,.35);border-left:3px solid #50fa7b;border-radius:10px;background:rgba(80,250,123,.06);animation:dstep-in .3s ease-out}
+.dready b{font-size:14px;font-weight:600;color:#50fa7b}.dready span{font:12px var(--mono);color:#a0a5b8}
+@media(max-width:700px){.dhead time{display:none}.dhead .verdict{min-width:0}.ev{display:none}}
+@media(prefers-reduced-motion:reduce){.dstep,.dready{animation:none}}
+/* the self-hosted card: dark grey, not white */
+.plan.light{background:#262a36;color:var(--text);border-color:var(--line2)}
+.std .plan.light>p{color:#b4bacd}
+.plan.light li svg{color:#50fa7b}
+/* where it runs: two cards, a small label over each name, the terms and the button at the foot */
+.plans.where .kicker{font:500 13px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#8be9fd;margin-bottom:14px}
+.plans.where .plan.light .kicker{color:#8be9fd}
+.plans.where h3{margin-bottom:10px}
+.plans.where ul{margin:26px 0 34px}
+.plan-foot{margin-top:auto;padding-top:22px;border-top:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.plan-foot .btn{margin-top:0}
+.plan-foot .tagline{font:500 13px var(--mono);color:var(--muted)}
+/* the footer, lit like the hero: its glows, grain and slanted planes, across the page */
+.foot{position:relative;isolation:isolate;border-top:1px solid var(--line2);padding-bottom:20px;
+ background:radial-gradient(46% 60% at 10% 0%,rgba(124,140,255,.38),transparent 70%),radial-gradient(42% 58% at 92% 8%,rgba(139,233,253,.22),transparent 70%),
+  radial-gradient(40% 55% at 62% 100%,rgba(189,147,249,.24),transparent 70%),#0c0d13}
+.foot::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;mix-blend-mode:overlay;pointer-events:none;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.foot .shapes{z-index:-2;opacity:.6}
+.foot h4,.foot-base{color:#9ca3b7}
+.logo{letter-spacing:-.035em}
+/* "Implemented by Embleo": a band at 40 degrees from under the top bar to the right edge of the hero, in the manner
+   of embleo.net (peach, pink and lavender ground, dark wordmark, tracked capitals). Its centre line runs from
+   300px left of the corner to 252px down the side. */
+.by-embleo{position:absolute;z-index:5;top:94px;right:-110px;width:520px;height:64px;display:flex;align-items:center;justify-content:center;gap:14px;
+ transform:rotate(40deg);color:#050507;background:linear-gradient(90deg,#ffc3b8,#f8d3e8 48%,#d9bdfa);box-shadow:0 0 36px #ff8bd838,0 10px 30px #00000066;transition:box-shadow .15s,filter .15s}
+.by-embleo:hover{filter:brightness(1.05);box-shadow:0 0 56px #ff8bd877,0 10px 30px #00000066}
+.by-embleo span{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#050507c2;white-space:nowrap}
+.by-embleo img{width:122px;height:auto}
+@media(max-width:1100px){.by-embleo{top:66px;right:-155px;height:44px;gap:9px}.by-embleo span{font-size:9px}.by-embleo img{width:76px}}
+@media(max-width:760px){.hero{padding-top:150px}}
+/* the menu sits in the middle of the header, whatever is at either side */
+.top .wrap{position:relative}
+.top .nav{position:absolute;left:50%;transform:translateX(-50%)}
+/* The dashboard has its own section after the hero, on the plain dark background. On the first screen it is lifted
+   into the hero, just under the hero's text (--lift, from glide.js), and as the page scrolls it glides back into its
+   section at its own pace, landing before its place reaches the top of the screen. */
+.hero{border-bottom:0;padding-bottom:340px}
+@media(max-width:760px){.hero{padding-top:150px;padding-bottom:200px}}
+.dashshow{position:relative;z-index:1;background:var(--bg);padding:clamp(72px,8vw,120px) 0 clamp(40px,5vw,80px)}
+/* the heading that the dashboard glides past and then sits under */
+.dashshow .head{margin-bottom:56px;max-width:none;display:block}
+.dashshow .head .lede{max-width:none;margin-top:22px}
+/* one line on a laptop and wider: sized to the page width, at most 58px */
+.dashshow .head h2{font-size:clamp(28px,3.9vw,58px)}
+.dashshow .dash-frame{transform:translate3d(0,calc(-1 * var(--lift,0px)),0);will-change:transform;box-shadow:0 30px 80px -24px rgba(0,0,0,.85)}
+/* the hero's background fades into the page's dark as the page starts to scroll (--show, from glide.js) */
+.hero::before,.hero .shapes{opacity:var(--show,1)}
+.hero::after{opacity:calc(.22 * var(--show,1))}
+/* a section heading with no text beside it takes the whole width, so it breaks only where it does not fit */
+.head > h2:only-child{grid-column:1 / -1}
+/* The dashboard's frame is shown, solid black, once the fonts are in and it has its place; its heading fades in; the screenshot then fades in inside the frame. Nothing else on the page is held back. */
+.dashshow .head{transition:opacity .9s ease}
+.glide-wait .dashshow .head{opacity:0}
+.glide-wait .dashshow .dash-frame{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.dashshow .head{transition:none}}
+/* the Self-managed card wears the closing band's background ("Give your team one way to work with coding agents") */
+.plans.where .plan.light{background:radial-gradient(60% 90% at 18% 0%,rgba(124,140,255,.34),transparent 70%),radial-gradient(50% 80% at 82% 100%,rgba(139,233,253,.18),transparent 70%),radial-gradient(40% 70% at 70% 10%,rgba(189,147,249,.18),transparent 70%),#111319;border-color:var(--line2)}
+
+/* The three feature sections with the animations read as one: less space between them than between the page's sections. */
+.feat + .feat{margin-top:clamp(80px,8vw,120px)}
+/* "Plugs into your existing stack" and "Built on parts you can trust" read as one: less space between them. */
+.sec.tight{padding-top:clamp(80px,8vw,120px)}

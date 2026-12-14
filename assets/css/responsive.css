@@ -1,0 +1,53 @@
+/* Small screens. Below 760px the dashboard picture and the three animations are not shown at all (they cannot be read at that
+   size, and scaling them down only makes them smaller): the page keeps their headings and text. */
+.nav-toggle { display: none; }
+@media (max-width: 760px) {
+  /* menu: a button that opens the same links as a panel under the header */
+  .top .wrap { gap: 12px; }
+  .nav-end { margin-left: auto; }
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line3); border-radius: 10px; background: none; color: var(--text); cursor: pointer; }
+  .nav-toggle svg { width: 20px; height: 20px; }
+  .nav-toggle .x { display: none; }
+  .top.open .nav-toggle .bars { display: none; } .top.open .nav-toggle .x { display: block; }
+  .top .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; transform: none; flex-direction: column; gap: 0; padding: 8px max(2.5vw, 20px) 20px; background: rgba(7,8,12,.97); border-bottom: 1px solid var(--line2); font-size: 18px; }
+  .top.open .nav { display: flex; }
+  .top .nav > a, .nav-trigger { display: flex; width: 100%; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--soft); text-align: left; }
+  .nav-trigger svg { display: none; }
+  .nav-trigger { color: var(--muted); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; border-bottom: 0; padding-bottom: 4px; pointer-events: none; }
+  .nav-item { display: block; }
+  .nav-menu { position: static; visibility: visible; opacity: 1; transform: none; padding: 0; }
+  .nav-panel { width: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .nav-panel a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .nav-panel span { display: none; }
+  .top .btn-sm { height: 44px; }
+
+  /* what is not shown on a phone */
+  .dashshow .dash-frame, .map, .timeline, .gates { display: none; }
+  .hero { padding-bottom: 80px; }
+  .dashshow { padding-bottom: 0; }
+  .dashshow .head { margin-bottom: 0; }
+
+  /* less empty space */
+  :root { --gap: 88px; }
+  .feat + .feat, .sec.tight { margin-top: 0; padding-top: 56px; }
+  .feat + .feat { padding-top: 56px; }
+  .uc-card { min-height: 0; padding: 30px 24px; justify-content: flex-start; }
+
+  /* small text and tap targets */
+  .tag, .integ small, .fine, .note { font-size: 12.5px; }
+  .foot li a { display: inline-block; padding: 9px 0; }
+  .foot li { margin-bottom: 0; }
+  .foot-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 32px 24px; padding: 56px 0 40px; }
+  .foot-grid > div:first-child { grid-column: 1 / -1; }
+  .foot-base { flex-direction: column; }
+}
+
+/* Every width: header links are big enough to tap; the smallest labels in the timeline are 12px. */
+.nav > a, .nav-trigger { padding-top: 12px; padding-bottom: 12px; }
+.tl-facts span, .tl-label, .axis span, .tl-legend span { font-size: 12px; }
+.integ .gen { width: 32px; height: 32px; font-size: 12px; }
+.runbar .n { font-size: 12px; }
+@media (max-width: 760px) { .foot-by { min-height: 44px; } }
+
+/* The header's button is the page's own primary button (white), a little smaller than the hero's, in the same shape and type. */
+.top .btn-sm { height: 44px; padding: 0 22px; font-size: 16px; border-radius: 10px; }

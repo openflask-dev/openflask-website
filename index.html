@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFlask: one way of working for every coding agent</title>
+<meta name="description" content="OpenFlask is an open-source platform that brings every coding agent your team uses, local or remote, under one way of working: your pipelines, your checks, your skills.">
+<meta name="keywords" content="OpenFlask, coding agents, AI coding agents, agentic engineering, Claude Code, Codex, Cursor, OpenCode, software factory, open source, self-hosted, pull requests, automated code review, pipelines, developer platform">
+<meta name="author" content="Embleo">
+<meta name="application-name" content="OpenFlask">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#07080c">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenFlask">
+<meta property="og:title" content="OpenFlask: one way of working for every coding agent">
+<meta property="og:description" content="OpenFlask is an open-source platform that brings every coding agent your team uses, local or remote, under one way of working: your pipelines, your checks, your skills.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenFlask: every coding agent your team uses, under one way of working">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenFlask: one way of working for every coding agent">
+<meta name="twitter:description" content="OpenFlask is an open-source platform that brings every coding agent your team uses, local or remote, under one way of working: your pipelines, your checks, your skills.">
+<meta name="twitter:image:alt" content="OpenFlask: every coding agent your team uses, under one way of working">
+<!-- seo-url:start -->
+<link rel="canonical" href="https://openflask.dev/">
+<meta property="og:url" content="https://openflask.dev/">
+<meta property="og:image" content="https://openflask.dev/assets/img/og-image.png">
+<meta name="twitter:image" content="https://openflask.dev/assets/img/og-image.png">
+<!-- seo-url:end -->
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "OpenFlask",
+ "description": "OpenFlask is an open-source platform that brings every coding agent your team uses, local or remote, under one way of working: your pipelines, your checks, your skills.",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Linux, macOS, Docker",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "codeRepository": "https://github.com/embleo/openflask",
+ "isAccessibleForFree": true,
+ "publisher": {
+  "@type": "Organization",
+  "name": "Embleo",
+  "url": "https://embleo.net"
+ },
+ "url": "https://openflask.dev/"
+}</script>
+<!-- Web analytics: page views only, no cookies. -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preload" href="assets/img/dashboard/live.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 761px)">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('glide-wait','js');setTimeout(function(){document.documentElement.classList.remove('glide-wait');var s=document.querySelector('.dash-shot');if(s)s.classList.add('shown','settled')},3000)</script>
+<link rel="stylesheet" href="assets/css/site.css?v=8">
+<link rel="stylesheet" href="assets/css/features.css?v=9">
+<link rel="stylesheet" href="assets/css/map.css?v=4">
+<link rel="stylesheet" href="assets/css/dashboard.css?v=3">
+<link rel="stylesheet" href="assets/css/featgrid.css">
+<link rel="stylesheet" href="assets/css/timeline.css?v=3">
+<link rel="stylesheet" href="assets/css/usecases.css?v=5">
+<link rel="stylesheet" href="assets/css/responsive.css?v=4">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 64 64"><g fill="none" stroke-width="8" stroke-linecap="round"><path stroke="#7c8cff" d="M32 8A24 24 0 0 1 56 32"/><path stroke="#bd93f9" d="M53 44A24 24 0 0 1 20 53"/><path stroke="#8be9fd" d="M11 44A24 24 0 0 1 20 11"/></g><circle cx="32" cy="32" r="8" fill="#f2f3f7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="tick" viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><svg><use href="#logo"/></svg>openFlask</a>
+    <nav class="nav" id="main-nav" aria-label="Main">
+      <div class="nav-item">
+        <button type="button" class="nav-trigger" aria-haspopup="true">Products <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-menu">
+          <div class="nav-panel">
+            <a href="https://docs.openflask.dev/dashboard/install" target="_blank" rel="noopener"><strong>Dashboard</strong><span>Ask for work, watch every task and steer it.</span></a>
+            <a href="https://docs.openflask.dev/client/install" target="_blank" rel="noopener"><strong>CLI Client</strong><span>The <code>flask</code> command and your own coding agent.</span></a>
+            <a href="https://docs.openflask.dev/backend/overview" target="_blank" rel="noopener"><strong>Cloud Backend</strong><span>The pipelines and agents, on your own servers.</span></a>
+          </div>
+        </div>
+      </div>
+      <a href="https://docs.openflask.dev/cookbook/overview" target="_blank" rel="noopener">Use Cases</a>
+      <a href="https://docs.openflask.dev/introduction" target="_blank" rel="noopener">Docs</a>
+      <a href="https://github.com/embleo/openflask">GitHub</a>
+    </nav>
+    <div class="nav-end"><a class="btn btn-solid btn-sm" href="#start">Get started</a><button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <a class="by-embleo" href="https://embleo.net"><span>Implemented by</span><img src="assets/img/embleo.svg" alt="Embleo" width="983" height="149"></a>
+  <div class="shapes" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 1440 1164" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="i" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c8cff" stop-opacity=".55"/><stop offset="1" stop-color="#7c8cff" stop-opacity=".04"/></linearGradient><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8be9fd" stop-opacity=".55"/><stop offset="1" stop-color="#8be9fd" stop-opacity=".04"/></linearGradient><linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bd93f9" stop-opacity=".55"/><stop offset="1" stop-color="#bd93f9" stop-opacity=".04"/></linearGradient></defs><polygon points="190,-40 340,-40 -180,1240 -330,1240" fill="url(#i)" stroke="#fff" stroke-opacity=".09"/><polygon points="380,-40 440,-40 -80,1240 -140,1240" fill="url(#i)" stroke="#fff" stroke-opacity=".09"/><polygon points="1500,-40 1690,-40 1170,1240 980,1240" fill="url(#c)" stroke="#fff" stroke-opacity=".09"/><polygon points="1740,-40 1830,-40 1310,1240 1220,1240" fill="url(#v)" stroke="#fff" stroke-opacity=".09"/><polygon points="-20,-40 70,-40 -450,1240 -540,1240" fill="url(#v)" stroke="#fff" stroke-opacity=".09"/><polygon points="1370,-40 1410,-40 890,1240 850,1240" fill="url(#c)" stroke="#fff" stroke-opacity=".09"/></svg></div>
+  <div class="wrap">
+    <h1>Every coding agent your team uses, under one way of working</h1>
+    <p class="lede">OpenFlask is an open-source platform that brings every coding agent your team uses, local or remote, under one way of working: your pipelines, your checks, your skills.</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="#features">Explore features <svg><use href="#arrow"/></svg></a>
+      <a class="btn btn-line" href="https://github.com/embleo/openflask"><img src="assets/logos/github.svg" alt="" style="width:18px;height:18px;filter:invert(1)">Download for free</a>
+    </div>
+    <p class="note">Free to self-host. Works with Claude Code, Codex, Cursor and OpenCode.</p>
+  </div>
+</section>
+
+<section class="dashshow flowmap" id="product" aria-label="The OpenFlask dashboard">
+  <div class="wrap">
+    <div class="head"><h2>One environment for all your coding agents</h2><p class="lede">Agentic engineering is where building software with AI naturally leads, and agents deliver the most in a shared environment. OpenFlask orchestrates your organization's agents, with the skills and prompts you choose, into complex pipelines of your own design.</p></div>
+    <div class="dash-frame">
+      <div class="dash-shot"><img src="assets/img/dashboard/live.webp" width="1440" height="765" alt="OpenFlask's dashboard, Live tab: tasks on the board in the columns of their pipeline, one waiting for a person." fetchpriority="high"><nav class="dash-tabs" aria-label="Dashboard tabs"></nav></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec std fgrid" id="features">
+  <div class="wrap">
+    <div class="head"><h2>One standard for the whole team.</h2></div>
+    <div class="fg">
+      <div class="fg-cell"><span class="fg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><div><h3>A software factory, ready and yours</h3><p>Start with a setup that works on day one. When your team wants things done its own way, configure the agents, pipelines and skills in plain YAML and Markdown files, with no code to write.</p></div></div>
+      <div class="fg-cell"><span class="fg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 01-.6-9 6 6 0 0111.4 1.5A3.75 3.75 0 0117.5 18z"/><path d="M12 11v5M9.5 13.5L12 11l2.5 2.5"/></svg></span><div><h3>A remote service, when you want one</h3><p>Delegate any task to a remote environment, now or for later, and come back to the result. Whatever you prefer to do yourself, you still run from your own console.</p></div></div>
+      <div class="fg-cell"><span class="fg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="13" height="10" rx="1.5"/><path d="M6 19h6M9 15v4"/><rect x="17" y="8" width="4.5" height="11" rx="1.2"/></svg></span><div><h3>Start work from anywhere</h3><p>Kick off a task from an issue, a chat message or your phone, and let it run while you do something else. Or stay in your terminal and work through it with the coding agent you like best.</p></div></div>
+      <div class="fg-cell"><span class="fg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M3 20a5 5 0 0110 0"/><rect x="14" y="11" width="7" height="7" rx="1.5"/><path d="M17.5 8v3"/></svg></span><div><h3>Human-assisted or fully autonomous</h3><p>Configure exactly which steps need a person, or none at all. Work with reviews and approvals, or let OpenFlask build, check and merge straight to main while you only check the result.</p></div></div>
+      <div class="fg-cell"><span class="fg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><div><h3>Define once, reuse everywhere</h3><p>Skills, agents and pipelines are set up once for the organization and work in every project. Every developer gets the full benefit of working with AI, without having to build the scaffolding around it first.</p></div></div>
+      <div class="fg-cell"><span class="fg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 101.7-5.1"/><path d="M3 4v4h4"/></svg></span><div><h3>Nothing lost, everything on record</h3><p>Every task is durable: it survives restarts and failures and carries on from where it stopped. Everything it did, each prompt, step, verdict and cost, stays on record to browse, trace and audit.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="feat" id="loops">
+  <div class="wrap">
+    <div class="say"><h2>Design how your agents work</h2><p>A pipeline maps every step: who builds, which checks run in a fresh container, who reviews and where a person decides.</p><p>Every outcome has a next step. Failed checks and review findings go back to the builder, and a task that keeps failing goes to a person.</p></div>
+    <div class="map"><div class="cli-title"><i></i><i></i><i></i><span>Standard pipeline</span></div><div class="map-body"><img src="assets/img/standard-pipeline.svg?v=2" width="980" height="510" alt="OpenFlask's standard pipeline as the dashboard draws it: build, check code, review and handoff, with the loop back to build and how a run can end."></div></div>
+  </div>
+</section>
+
+<section class="feat" id="reliable">
+  <div class="wrap">
+    <div class="say"><h2>Keep going when something breaks</h2><p>Long runs meet timeouts, flaky tests and restarts. Each step is recorded as it finishes, so a failure costs only that step and the rest carries on.</p><p>A run that reaches its budget stops and says so.</p></div>
+    <div class="vis timeline" role="img" aria-label="A run's timeline: tests fail and the code goes back to Build; later a worker is lost during review and only the review is run again; then the pull request is ready.">
+      <div class="tl-head">
+        <span class="tl-state"><em class="running">running</em><em class="done">completed</em></span>
+        <b>Add rate limiting to the public API</b>
+        <small>pipelineRun · factory-7f3a91c2</small>
+      </div>
+      <div class="tl-facts">
+        <div><span>Workflow ID</span>factory-7f3a91c2</div>
+        <div><span>Running for</span>6m 00s</div>
+        <div><span>History events</span>38</div>
+        <div><span>Cost</span>$0.31</div>
+      </div>
+      <div class="tl-chart">
+        <div class="tl-label">Timeline · 8 activities</div>
+        <div class="tl-row axis"><div class="tl-name"></div><div class="tl-lane"><span style="left:0%">0</span><span style="left:25%">1m 30s</span><span style="left:50%">3m 00s</span><span style="left:75%">4m 30s</span><span class="last">6m 00s</span></div></div>
+        <div class="tl-body">
+          <div class="tl-row"><div class="tl-name">Stage · Builder</div><div class="tl-lane"><i class="b ok" style="left:0%;width:20%"><em>1m 12s · writes code</em></i></div></div>
+          <div class="tl-row"><div class="tl-name">Push branch</div><div class="tl-lane"><i class="b ok" style="left:20%;width:1%"><em>4.0s</em></i></div></div>
+          <div class="tl-row"><div class="tl-name">Check code</div><div class="tl-lane"><i class="b wait" style="left:21%;width:1.5%"></i><i class="b fail" style="left:22.5%;width:10.5%"><em>38s · tests fail</em></i></div></div>
+          <div class="tl-row"><div class="tl-name">Stage · Builder</div><div class="tl-lane"><i class="b ok" style="left:33%;width:11%"><em>40s · fixes it</em></i></div></div>
+          <div class="tl-row"><div class="tl-name">Check code</div><div class="tl-lane"><i class="b ok" style="left:44%;width:13%"><em>47s · tests pass</em></i></div></div>
+          <div class="tl-row"><div class="tl-name">Stage · Reviewer</div><div class="tl-lane"><i class="b lost" style="left:57%;width:18%"><em class="before">1m 05s · worker lost</em></i></div></div>
+          <div class="tl-row"><div class="tl-name">Stage · Reviewer</div><div class="tl-lane"><i class="b wait" style="left:75%;width:3%"><em class="before">43s · approved</em></i><i class="b ok" style="left:78%;width:12%"></i></div></div>
+          <div class="tl-row"><div class="tl-name">Open pull request</div><div class="tl-lane"><i class="b ok" style="left:90%;width:10%"><em class="before">36s · ready</em></i></div></div>
+          <div class="tl-sweep"><i></i></div>
+        </div>
+        <div class="tl-legend"><span class="wait">waiting for a worker</span><span class="ok">running</span><span class="fail">failed</span><span class="lost">worker lost</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feat" id="standards">
+  <div class="wrap">
+    <div class="say"><h2>Trace every change back to its request</h2><p>Open any task to see its whole story: each step in order, what the checks found, what the reviewer asked for and how it was answered.</p><p>When a pull request reaches you, you know exactly how it got there.</p></div>
+    <div class="gates">
+      <div class="cli-title"><i></i><i></i><i></i><span>OpenFlask · task</span></div>
+      <div class="panel-job" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec std">
+  <div class="wrap">
+    <div class="head">
+      <h2>Plugs into your existing stack.</h2>
+      <p class="lede">You don't have to switch. OpenFlask works with the coding agents and integrations your team already uses, on your own models and keys.</p>
+    </div>
+    <div class="integ">
+      <div><h4>Code</h4><ul><li><img src="assets/logos/github.svg" alt="">GitHub</li><li class="soon"><img src="assets/logos/gitlab.svg" alt="">GitLab<small>Planned</small></li><li class="soon"><img src="assets/logos/bitbucket.svg" alt="">Bitbucket<small>Planned</small></li></ul></div>
+      <div><h4>Issues</h4><ul><li><img src="assets/logos/github.svg" alt="">GitHub Issues</li><li><img src="assets/logos/linear.svg" alt="">Linear</li><li class="soon"><img src="assets/logos/jira.svg" alt="">Jira<small>Planned</small></li><li class="soon"><img src="assets/logos/notion.svg" alt="">Notion<small>Planned</small></li></ul></div>
+      <div><h4>Agents</h4><ul><li><img src="assets/logos/claude.svg" alt="">Claude Code</li><li><img src="assets/logos/openai.svg" alt="">Codex</li><li><img src="assets/logos/cursor.svg" alt="">Cursor</li><li><img src="assets/logos/opencode.svg" alt="">OpenCode</li></ul></div>
+      <div><h4>Integrations</h4><ul><li class="soon"><img src="assets/logos/slack.svg" alt="">Slack<small>Planned</small></li><li class="soon"><img src="assets/logos/microsoftteams.svg" alt="">Teams<small>Planned</small></li></ul></div>
+      <div><h4>Authentication</h4><ul><li><img src="assets/logos/google.svg" alt="">Google</li><li><img src="assets/logos/github.svg" alt="">GitHub</li><li class="soon"><span class="gen">SSO</span>SAML<small>Planned</small></li><li class="soon"><span class="gen">DIR</span>SCIM<small>Planned</small></li></ul></div>
+      <div><h4>Infrastructure</h4><ul><li><img src="assets/logos/docker.svg" alt="">Docker</li><li><img src="assets/logos/kubernetes.svg" alt="">Kubernetes</li><li><img src="assets/logos/aws.svg" alt="">AWS</li><li class="soon"><img src="assets/logos/googlecloud.svg" alt="">GCP<small>Planned</small></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec std tight">
+  <div class="wrap">
+    <div class="head">
+      <h2>Built on parts you can trust.</h2>
+      <p class="lede">We did not rebuild the wiring. OpenFlask adds the process on top of tools many teams already run.</p>
+    </div>
+    <div class="arch">
+      <div><img src="assets/logos/temporal.svg" alt=""><h3>Temporal</h3><p>Every task is a durable workflow. It survives restarts, retries what fails and keeps its history.</p></div>
+      <div><img src="assets/logos/opencode.svg" alt=""><h3>Existing harnesses</h3><p>OpenCode runs agents on the server. On a laptop, the agent you already use.</p></div>
+      <div><img src="assets/logos/docker.svg" alt=""><h3>Docker sandboxes</h3><p>A fresh container for each run, with limited network access and only the keys it needs.</p></div>
+      <div><img src="assets/logos/github.svg" alt=""><h3>Your repository</h3><p>The work ends as an ordinary branch and pull request. Nothing proprietary to leave.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec std" id="start">
+  <div class="wrap">
+    <div class="head">
+      <h2>Open source. Local&#8209;first, cloud&#8209;ready.</h2>
+      <p class="lede">Start OpenFlask on your laptop, then move it to your own cloud when your team joins. The same product in both places, on machines you control.</p>
+    </div>
+    <div class="plans where">
+      <div class="plan">
+        <span class="kicker">Start here</span>
+        <h3>Local</h3>
+        <p>Run OpenFlask on your own machine. The quickest way to try it.</p>
+        <ul>
+          <li><svg><use href="#tick"/></svg>Up in minutes with Docker</li>
+          <li><svg><use href="#tick"/></svg>Agents work in sandboxes on your machine</li>
+          <li><svg><use href="#tick"/></svg>Easy to look inside and debug</li>
+        </ul>
+        <div class="plan-foot"><span class="tagline">Free · Open source · your machine</span><a class="btn btn-line" href="https://docs.openflask.dev/dashboard/install" target="_blank" rel="noopener">Run it locally <svg><use href="#arrow"/></svg></a></div>
+      </div>
+      <div class="plan light">
+        <span class="kicker">Scale up</span>
+        <h3>Self-managed</h3>
+        <p>Run OpenFlask on your own servers, for the whole team.</p>
+        <ul>
+          <li><svg><use href="#tick"/></svg>Agents keep working while your laptop is off</li>
+          <li><svg><use href="#tick"/></svg>One shared board, access from GitHub, costs per task</li>
+          <li><svg><use href="#tick"/></svg>Any server with Docker, or Kubernetes</li>
+        </ul>
+        <div class="plan-foot"><span class="tagline">Free · Open source · your servers</span><a class="btn btn-solid" style="background:#11131c;color:#fff" href="https://docs.openflask.dev/backend/docker" target="_blank" rel="noopener">Deploy it <svg><use href="#arrow"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec std ucases">
+  <div class="wrap">
+    <div class="head"><h2>Common recipes, ready to run.</h2></div>
+    <div class="uc">
+      <article class="uc-card" style="--c:#7c8cff">
+        <div class="uc-text"><h3>Ship a feature overnight</h3><p>Hand over a large issue at the end of the day. OpenFlask splits it into sub-issues, builds them one after another through the night, picks up after any restart, and leaves one pull request for the morning.</p></div>
+      </article>
+      <article class="uc-card" style="--c:#7c8cff">
+        <div class="uc-text"><h3>Clear the bug backlog</h3><p>Label the bugs on Friday. Each one is reproduced, fixed with a test, checked and reviewed. On Monday you merge what passed.</p></div>
+      </article>
+      <article class="uc-card" style="--c:#7c8cff">
+        <div class="uc-text"><h3>Approve a plan before anything is built</h3><p>A large issue goes to a planner first. Approve or correct its plan with a comment, and building starts only from the plan you approved.</p></div>
+      </article>
+      <article class="uc-card" style="--c:#7c8cff">
+        <div class="uc-text"><h3>Onboard a developer in a day</h3><p>They pull the team’s pipelines into their own Claude Code or Codex, and work the way the team works from the first task.</p></div>
+      </article>
+      <article class="uc-card" style="--c:#7c8cff">
+        <div class="uc-text"><h3>Let anyone ask for a change</h3><p>A product manager asks in chat, without a repository account. The change goes through the same checks and review as an engineer’s.</p></div>
+      </article>
+      <article class="uc-card" style="--c:#7c8cff">
+        <div class="uc-text"><h3>Fix the build before anyone is paged</h3><p>When a check fails on a pull request, an agent finds the cause and pushes the fix to the same branch.</p></div>
+      </article>
+      <article class="uc-card" style="--c:#7c8cff">
+        <div class="uc-text"><h3>Keep forty repositories current</h3><p>A weekly schedule updates dependencies everywhere, within a monthly budget, and skips any repository whose last update is still in review.</p></div>
+      </article>
+      <article class="uc-card" style="--c:#7c8cff">
+        <div class="uc-text"><h3>Start on your laptop, finish on the server</h3><p>Begin a tricky change in your terminal, hand it to the server when you leave, and pick it up tomorrow with every step recorded.</p></div>
+      </article>
+      <article class="uc-card" style="--c:#7c8cff">
+        <div class="uc-text"><h3>Answer “who changed this, and why?”</h3><p>For any change an agent made, see who asked for it, which agent wrote it, what the checks found, what the review said and what it cost.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="final">
+      <h2>Try it on your own repository.</h2>
+      <p>Free and open source. Run it on your machine in minutes, give it a real task, and review the pull request it opens.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="https://docs.openflask.dev/introduction" target="_blank" rel="noopener">See the documentation <svg><use href="#arrow"/></svg></a>
+        <a class="btn btn-line" href="https://github.com/embleo/openflask"><img src="assets/logos/github.svg" alt="" style="width:18px;height:18px;filter:invert(1)">View the code</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="shapes" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 1440 1164" preserveAspectRatio="xMidYMid slice"><polygon points="190,-40 340,-40 -180,1240 -330,1240" fill="url(#i)" stroke="#fff" stroke-opacity=".09"/><polygon points="380,-40 440,-40 -80,1240 -140,1240" fill="url(#i)" stroke="#fff" stroke-opacity=".09"/><polygon points="1500,-40 1690,-40 1170,1240 980,1240" fill="url(#c)" stroke="#fff" stroke-opacity=".09"/><polygon points="1740,-40 1830,-40 1310,1240 1220,1240" fill="url(#v)" stroke="#fff" stroke-opacity=".09"/><polygon points="-20,-40 70,-40 -450,1240 -540,1240" fill="url(#v)" stroke="#fff" stroke-opacity=".09"/><polygon points="1370,-40 1410,-40 890,1240 850,1240" fill="url(#c)" stroke="#fff" stroke-opacity=".09"/></svg></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand"><a class="logo" href="#"><svg><use href="#logo"/></svg>openFlask</a><a class="foot-by" href="https://embleo.net" aria-label="by Embleo"><span>by</span><img src="assets/img/embleo-light.svg" alt="Embleo" width="86" height="13" style="width:86px;height:13px"></a></div><p>The open-source platform that brings every coding agent your team uses under one way of working.</p></div>
+      <div><h4>Product</h4><ul><li><a href="https://docs.openflask.dev/dashboard/install" target="_blank" rel="noopener">Dashboard</a></li><li><a href="https://docs.openflask.dev/client/install" target="_blank" rel="noopener">CLI Client</a></li><li><a href="https://docs.openflask.dev/backend/overview" target="_blank" rel="noopener">Cloud Backend</a></li><li><a href="#start">Run it yourself</a></li></ul></div>
+      <div><h4>Docs</h4><ul><li><a href="https://docs.openflask.dev/introduction" target="_blank" rel="noopener">Introduction</a></li><li><a href="https://docs.openflask.dev/quickstart" target="_blank" rel="noopener">Quick start</a></li><li><a href="https://docs.openflask.dev/config/overview" target="_blank" rel="noopener">Configuration</a></li><li><a href="https://docs.openflask.dev/cookbook/overview" target="_blank" rel="noopener">Cookbook</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://github.com/embleo/openflask/issues">Issues</a></li><li><a href="https://docs.openflask.dev/dashboard/contributing" target="_blank" rel="noopener">Contributing</a></li><li><a href="https://docs.openflask.dev/faq" target="_blank" rel="noopener">FAQ</a></li></ul></div>
+    </div>
+    <div class="foot-base"><span class="copy">© 2026 Embleo</span><span>You set the standard. OpenFlask executes it.</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/dashboard-tabs.js"></script>
+<script src="assets/js/dashboard.js?v=2"></script>
+<script src="assets/js/glide.js?v=4"></script>
+<script src="assets/js/checks.js?v=2"></script>
+<script src="assets/js/menu.js"></script>
+</body>
+</html>

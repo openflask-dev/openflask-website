@@ -1,0 +1,26 @@
+/* The dashboard section: screenshots of the real dashboard, one per tab, in a plain frame. The tabs drawn in the image are
+   buttons laid over it, placed from assets/js/dashboard-tabs.js. */
+
+.dash-frame{border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.dash-shot{position:relative;aspect-ratio:1440/765;background:#000}
+/* The container has the screenshot's proportions from the first paint, so nothing moves when the image arrives. Until then a
+   quiet placeholder fills it: a slow sheen and a small spinner. */
+.dash-shot::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.045) 50%,transparent 70%) 0 0/250% 100% no-repeat,#000;animation:dash-sheen 1.8s ease-in-out infinite;transition:opacity .35s ease}
+.dash-shot::after{content:"";position:absolute;left:50%;top:50%;z-index:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(255,255,255,.12);border-top-color:#7c8cff;border-radius:50%;animation:dash-spin .9s linear infinite;transition:opacity .35s ease}
+.dash-shot.shown.loaded::before,.dash-shot.shown.loaded::after{opacity:0;animation:none}
+@keyframes dash-sheen{from{background-position:130% 0,0 0}to{background-position:-30% 0,0 0}}
+@keyframes dash-spin{to{transform:rotate(360deg)}}
+.dash-shot img{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;color:transparent;font-size:0;transition:opacity .9s ease}
+.dash-shot.settled img{transition-duration:.35s}
+.dash-shot img.out{opacity:0}
+/* The container is solid black from the moment it is shown; the screenshot fades in inside it once it is shown and loaded. */
+.js .dash-shot img{opacity:0}
+.js .dash-shot.shown.loaded img{opacity:1}
+.js .dash-shot.shown.loaded img.out{opacity:0}
+.dash-tabs button{position:absolute;z-index:2;padding:0;border:0;border-radius:7px;background:none;cursor:pointer}
+.dash-tabs button:hover{background:rgba(255,255,255,.06)}
+.dash-tabs button:focus-visible{outline:2px solid #8be9fd;outline-offset:1px}
+.dash-tabs button:disabled{cursor:default;background:none}
+/* On a phone the image keeps a readable size and scrolls sideways. */
+@media(max-width:760px){.dash-frame{overflow-x:auto}.dash-shot{min-width:760px}}
+@media(prefers-reduced-motion:reduce){.dash-shot img{transition:none}.dash-shot::before{animation:none}.dash-shot::after{animation-duration:2.4s}}

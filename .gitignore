@@ -1,0 +1,6 @@
+# Local notes and experiments
+playground/
+.idea/
+__pycache__/
+.vercel
+.env*
