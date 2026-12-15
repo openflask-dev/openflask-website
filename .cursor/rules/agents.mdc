@@ -1,0 +1,6 @@
+---
+description: Follow the repository's agent rules
+alwaysApply: true
+---
+
+Read and follow `AGENTS.md` at the root of this repository. It is the only place with rules; this file does not repeat them.

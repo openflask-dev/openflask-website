@@ -4,3 +4,14 @@ README.md
 .idea
 assets/css
 assets/js
+
+AGENTS.md
+CLAUDE.md
+CONTRIBUTING.md
+SECURITY.md
+.github
+.githooks
+.cursor
+.gemini
+.editorconfig
+.gitattributes
