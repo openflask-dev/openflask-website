@@ -8,7 +8,7 @@ let current='live', timer=0, visible=false, touched=false, front=shot.querySelec
 {const first=front,done=()=>shot.classList.add('loaded');
  if(first.complete&&first.naturalWidth)done();else{first.addEventListener('load',done,{once:true});first.addEventListener('error',done,{once:true});setTimeout(done,8000)}}
 const src=(view)=>`assets/img/dashboard/${view}.webp`;
-const SIZES='(min-width: 1920px) 83.33vw, (min-width: 1680px) 1600px, 95vw';
+const SIZES='(min-width: 1920px) 62.5vw, (min-width: 1600px) 1400px, 95vw';
 const setSrc=(img,view)=>{img.sizes=SIZES;img.srcset=`assets/img/dashboard/${view}-1440.webp 1440w, assets/img/dashboard/${view}.webp 2880w`;img.src=src(view)};
 const preload=()=>shown.forEach((t)=>{const i=new Image();setSrc(i,t.view)});
 const show=(view)=>{

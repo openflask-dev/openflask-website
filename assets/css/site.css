@@ -10,9 +10,11 @@
   --sans: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, Menlo, monospace;
   --gap: clamp(7rem, 14vw, 13rem); }
 * { box-sizing: border-box; min-width: 0; }
-/* 1rem is 16px up to Full HD (1920 x 1080). Above that the whole page scales with the screen, limited by its height, so every
-   larger resolution shows the same layout, bigger. All sizes in this file are in rem (only hairlines stay in px). */
-html { font-size: max(1rem, min(100vw / 120, 100vh / 67.5)); scroll-behavior: smooth; scroll-padding-top: 5.625rem; }
+/* The page's size follows the screen, as on embleo.net. 1rem is 16px up to 1600px wide, eases down to 12px at Full HD
+   (1920 x 1080), and above that grows with the screen (limited by its height): 16px at 2560 x 1440, 24px at 4K. So Full HD and
+   every larger resolution show the same layout, scaled. All sizes in this file are in rem (only hairlines stay in px). */
+html { font-size: max(min(16px, calc(16px - (100vw - 1600px) / 80)), min(100vw / 160, 100vh / 80), 12px);
+  scroll-behavior: smooth; scroll-padding-top: 5.625rem; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.125rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
 img, svg { display: block; }
