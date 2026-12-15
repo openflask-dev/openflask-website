@@ -23,9 +23,11 @@ The OpenFlask website: plain HTML, CSS and a little JavaScript. This file is the
 
 ## README
 
-The README is the front door, not the manual: what it is, how to try it, where to read more, how to contribute. Keep it to about
-one screen of text plus commands, with no status history, ports, passwords or file-by-file tours. Anything people need to learn
-belongs in the documentation, and a README never holds the only copy of a fact. Names as in this file.
+The README is the front door and a short guide, in a clear shape: what it is and a picture, the main features, how to try
+it with exact commands, how it works at a glance, where to read more, how to contribute. It can be long where each part is
+concrete, and short where the documentation owns the detail. Do not paste the manual into it (every option, every command), and
+leave out status history, ports and passwords, and file-by-file tours. A README never holds the only copy of a fact. Names as in
+this file.
 
 ## Git
 
