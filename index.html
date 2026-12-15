@@ -58,11 +58,11 @@
 <!-- Web analytics: page views only, no cookies. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/dashboard/live-1440.webp 1440w, assets/img/dashboard/live.webp 2880w" imagesizes="(min-width: 1680px) 1600px, 95vw" fetchpriority="high" media="(min-width: 761px)">
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/dashboard/live-1440.webp 1440w, assets/img/dashboard/live.webp 2880w" imagesizes="(min-width: 1920px) 83.33vw, (min-width: 1680px) 1600px, 95vw" fetchpriority="high" media="(min-width: 761px)">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('glide-wait','js');setTimeout(function(){document.documentElement.classList.remove('glide-wait');var s=document.querySelector('.dash-shot');if(s)s.classList.add('shown','settled')},3000)</script>
 <!-- build:css -->
-<link rel="stylesheet" href="assets/dist/site.5ae6708c26.css">
+<link rel="stylesheet" href="assets/dist/site.b53898aaec.css">
 <!-- /build:css -->
 </head>
 <body>
@@ -104,7 +104,7 @@
     <p class="lede">OpenFlask is an open-source platform that brings every coding agent your team uses, local or remote, under one way of working: your pipelines, your checks, your skills.</p>
     <div class="cta">
       <a class="btn btn-solid" href="#features">Explore features <svg><use href="#arrow"/></svg></a>
-      <a class="btn btn-line" href="https://github.com/embleo/openflask"><img src="assets/logos/github.svg" alt="GitHub logo" style="width:18px;height:18px;filter:invert(1)">Download for free</a>
+      <a class="btn btn-line" href="https://github.com/embleo/openflask"><img src="assets/logos/github.svg" alt="GitHub logo" style="width:1.125rem;height:1.125rem;filter:invert(1)">Download for free</a>
     </div>
     <p class="note">Free to self-host. Works with Claude Code, Codex, Cursor and OpenCode.</p>
   </div>
@@ -114,7 +114,7 @@
   <div class="wrap">
     <div class="head"><h2>One environment for all your coding agents</h2><p class="lede">Agentic engineering is where building software with AI naturally leads, and agents deliver the most in a shared environment. OpenFlask orchestrates your organization's agents, with the skills and prompts you choose, into complex pipelines of your own design.</p></div>
     <div class="dash-frame">
-      <div class="dash-shot"><img src="assets/img/dashboard/live.webp" srcset="assets/img/dashboard/live-1440.webp 1440w, assets/img/dashboard/live.webp 2880w" sizes="(min-width: 1680px) 1600px, 95vw" loading="lazy" width="1440" height="765" alt="OpenFlask's dashboard, Live tab: tasks on the board in the columns of their pipeline, one waiting for a person." fetchpriority="high"><nav class="dash-tabs" aria-label="Dashboard tabs"></nav></div>
+      <div class="dash-shot"><img src="assets/img/dashboard/live.webp" srcset="assets/img/dashboard/live-1440.webp 1440w, assets/img/dashboard/live.webp 2880w" sizes="(min-width: 1920px) 83.33vw, (min-width: 1680px) 1600px, 95vw" loading="lazy" width="1440" height="765" alt="OpenFlask's dashboard, Live tab: tasks on the board in the columns of their pipeline, one waiting for a person." fetchpriority="high"><nav class="dash-tabs" aria-label="Dashboard tabs"></nav></div>
     </div>
   </div>
 </section>
@@ -132,11 +132,12 @@ if(hero&&section&&frame&&heading&&note&&!matchMedia('(prefers-reduced-motion: re
  const top=()=>header?header.offsetHeight:0;
  const measure=()=>{
   const was=frame.style.transform;frame.style.transform='none';
-  const place=frame.getBoundingClientRect().top+scrollY, below=note.getBoundingClientRect().bottom+scrollY+56;
-  const buttons=hero.querySelector('.cta').getBoundingClientRect().bottom+scrollY+20;
+  const k=parseFloat(getComputedStyle(document.documentElement).fontSize)/16;   // above Full HD the page is scaled, and so are these distances
+  const place=frame.getBoundingClientRect().top+scrollY, below=note.getBoundingClientRect().bottom+scrollY+56*k;
+  const buttons=hero.querySelector('.cta').getBoundingClientRect().bottom+scrollY+20*k;
   const title=heading.getBoundingClientRect().top+scrollY;
   frame.style.transform=was;
-  lift=Math.max(0,place-below,Math.min(place-(innerHeight-110),place-buttons));
+  lift=Math.max(0,place-below,Math.min(place-(innerHeight-110*k),place-buttons));
   until=Math.max(lift*1.05+1,title-innerHeight*.45)};
  const ease=(t)=>t*t*(3-2*t);
  const move=()=>{
@@ -328,7 +329,7 @@ else firstView().then(reveal);
       <p>Free and open source. Run it on your machine in minutes, give it a real task, and review the pull request it opens.</p>
       <div class="cta">
         <a class="btn btn-solid" href="https://docs.openflask.dev/introduction" target="_blank" rel="noopener">See the documentation <svg><use href="#arrow"/></svg></a>
-        <a class="btn btn-line" href="https://github.com/embleo/openflask"><img src="assets/logos/github.svg" alt="GitHub logo" style="width:18px;height:18px;filter:invert(1)">View the code</a>
+        <a class="btn btn-line" href="https://github.com/embleo/openflask"><img src="assets/logos/github.svg" alt="GitHub logo" style="width:1.125rem;height:1.125rem;filter:invert(1)">View the code</a>
       </div>
     </div>
   </div>
@@ -340,7 +341,7 @@ else firstView().then(reveal);
   <div class="shapes" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 1440 1164" preserveAspectRatio="xMidYMid slice"><polygon points="190,-40 340,-40 -180,1240 -330,1240" fill="url(#i)" stroke="#fff" stroke-opacity=".09"/><polygon points="380,-40 440,-40 -80,1240 -140,1240" fill="url(#i)" stroke="#fff" stroke-opacity=".09"/><polygon points="1500,-40 1690,-40 1170,1240 980,1240" fill="url(#c)" stroke="#fff" stroke-opacity=".09"/><polygon points="1740,-40 1830,-40 1310,1240 1220,1240" fill="url(#v)" stroke="#fff" stroke-opacity=".09"/><polygon points="-20,-40 70,-40 -450,1240 -540,1240" fill="url(#v)" stroke="#fff" stroke-opacity=".09"/><polygon points="1370,-40 1410,-40 890,1240 850,1240" fill="url(#c)" stroke="#fff" stroke-opacity=".09"/></svg></div>
   <div class="wrap">
     <div class="foot-grid">
-      <div><div class="foot-brand"><a class="logo" href="#"><svg><use href="#logo"/></svg>openFlask</a><a class="foot-by" href="https://embleo.net" aria-label="by Embleo"><span>by</span><img loading="lazy" decoding="async" src="assets/img/embleo-light.svg" alt="Embleo" width="86" height="13" style="width:86px;height:13px"></a></div><p>The open-source platform that brings every coding agent your team uses under one way of working.</p></div>
+      <div><div class="foot-brand"><a class="logo" href="#"><svg><use href="#logo"/></svg>openFlask</a><a class="foot-by" href="https://embleo.net" aria-label="by Embleo"><span>by</span><img loading="lazy" decoding="async" src="assets/img/embleo-light.svg" alt="Embleo" width="86" height="13" style="width:5.375rem;height:0.8125rem"></a></div><p>The open-source platform that brings every coding agent your team uses under one way of working.</p></div>
       <div><h4>Product</h4><ul><li><a href="https://docs.openflask.dev/dashboard/install" target="_blank" rel="noopener">Dashboard</a></li><li><a href="https://docs.openflask.dev/client/install" target="_blank" rel="noopener">CLI Client</a></li><li><a href="https://docs.openflask.dev/backend/overview" target="_blank" rel="noopener">Cloud Backend</a></li><li><a href="#start">Run it yourself</a></li></ul></div>
       <div><h4>Docs</h4><ul><li><a href="https://docs.openflask.dev/introduction" target="_blank" rel="noopener">Introduction</a></li><li><a href="https://docs.openflask.dev/quickstart" target="_blank" rel="noopener">Quick start</a></li><li><a href="https://docs.openflask.dev/config/overview" target="_blank" rel="noopener">Configuration</a></li><li><a href="https://docs.openflask.dev/cookbook/overview" target="_blank" rel="noopener">Cookbook</a></li></ul></div>
       <div><h4>Community</h4><ul><li><a href="https://github.com/embleo/openflask/issues">Issues</a></li><li><a href="https://docs.openflask.dev/dashboard/contributing" target="_blank" rel="noopener">Contributing</a></li><li><a href="https://docs.openflask.dev/faq" target="_blank" rel="noopener">FAQ</a></li></ul></div>
@@ -350,7 +351,7 @@ else firstView().then(reveal);
 </footer>
 
 <!-- build:js -->
-<script defer src="assets/dist/app.91e93108e8.js"></script>
+<script defer src="assets/dist/app.a67b9e6e41.js"></script>
 <!-- /build:js -->
 </body>
 </html>

@@ -18,12 +18,13 @@ if(hero&&section&&frame&&heading&&note&&!matchMedia('(prefers-reduced-motion: re
  // Measured without the lift: how far up the dashboard goes, and over how much scrolling it comes down.
  const measure=()=>{
   const was=frame.style.transform;frame.style.transform='none';
-  const place=frame.getBoundingClientRect().top+scrollY, below=note.getBoundingClientRect().bottom+scrollY+56;
-  const buttons=hero.querySelector('.cta').getBoundingClientRect().bottom+scrollY+20;
+  const k=parseFloat(getComputedStyle(document.documentElement).fontSize)/16;   // above Full HD the page is scaled, and so are these distances
+  const place=frame.getBoundingClientRect().top+scrollY, below=note.getBoundingClientRect().bottom+scrollY+56*k;
+  const buttons=hero.querySelector('.cta').getBoundingClientRect().bottom+scrollY+20*k;
   const title=heading.getBoundingClientRect().top+scrollY;
   frame.style.transform=was;
   // Just under the hero's text. On a short screen it comes up further, so that 110px of it shows, but never over the buttons.
-  lift=Math.max(0,place-below,Math.min(place-(innerHeight-110),place-buttons));
+  lift=Math.max(0,place-below,Math.min(place-(innerHeight-110*k),place-buttons));
   // Landed early: when the heading's top is a little above the middle of the screen, so the heading and its text are read
   // as they come up, not after. At a steady pace, and never faster than the page, so it never moves back down the screen.
   until=Math.max(lift*1.05+1,title-innerHeight*.45)};

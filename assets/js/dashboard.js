@@ -10,7 +10,7 @@ let current='live', timer=0, visible=false, touched=false, front=shot.querySelec
 {const first=front,done=()=>shot.classList.add('loaded');
  if(first.complete&&first.naturalWidth)done();else{first.addEventListener('load',done,{once:true});first.addEventListener('error',done,{once:true});setTimeout(done,8000)}}
 const src=(view)=>`assets/img/dashboard/${view}.webp`;
-const SIZES='(min-width: 1680px) 1600px, 95vw';
+const SIZES='(min-width: 1920px) 83.33vw, (min-width: 1680px) 1600px, 95vw';
 // Each screenshot comes in two sizes, so a screen that shows it at 1x does not download the 2x picture.
 const setSrc=(img,view)=>{img.sizes=SIZES;img.srcset=`assets/img/dashboard/${view}-1440.webp 1440w, assets/img/dashboard/${view}.webp 2880w`;img.src=src(view)};
 // The other tabs load once the section is near, so the page itself is not slowed down.

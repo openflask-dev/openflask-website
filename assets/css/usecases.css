@@ -1,23 +1,23 @@
 /* "Common recipes, ready to run": concrete scenarios as a 3 × 3 grid of text cards, each with a short indigo dash on its top edge. */
-.ucases .head{margin-bottom:clamp(36px,4vw,56px)}
-.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.uc-card{position:relative;display:flex;flex-direction:column;gap:18px;padding:38px 32px 34px;min-height:290px;justify-content:center;border:1px solid var(--line);border-radius:20px;min-width:0;overflow:hidden;
+.ucases .head{margin-bottom:clamp(2.25rem,4vw,3.5rem)}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.uc-card{position:relative;display:flex;flex-direction:column;gap:1.125rem;padding:2.375rem 2rem 2.125rem;min-height:18.125rem;justify-content:center;border:1px solid var(--line);border-radius:1.25rem;min-width:0;overflow:hidden;
   background:var(--band)}
-.uc-card::before{content:"";position:absolute;left:28px;top:0;width:44px;height:2px;border-radius:0 0 2px 2px;background:var(--c)}
-.uc-text{display:flex;flex-direction:column;gap:12px}
-.uc-card h3{margin:0;font-size:24px;font-weight:450;letter-spacing:-.015em;line-height:1.25;color:var(--text)}
-.uc-card p{margin:0;font-size:17px;font-weight:350;line-height:1.6;color:#b4bacd}
-.night{display:grid;gap:12px}
-.backlog{display:grid;gap:7px;padding:12px 14px}
-.backlog div{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--soft);min-width:0}
-.backlog code{font:12px var(--mono);color:var(--faint);flex:none}
-.backlog em{margin-left:auto;flex:none;font:11px var(--mono);font-style:normal;padding:2px 8px;border-radius:99px}
+.uc-card::before{content:"";position:absolute;left:1.75rem;top:0;width:2.75rem;height:2px;border-radius:0 0 2px 2px;background:var(--c)}
+.uc-text{display:flex;flex-direction:column;gap:0.75rem}
+.uc-card h3{margin:0;font-size:1.5rem;font-weight:450;letter-spacing:-.015em;line-height:1.25;color:var(--text)}
+.uc-card p{margin:0;font-size:1.0625rem;font-weight:350;line-height:1.6;color:#b4bacd}
+.night{display:grid;gap:0.75rem}
+.backlog{display:grid;gap:0.4375rem;padding:0.75rem 0.875rem}
+.backlog div{display:flex;align-items:center;gap:0.625rem;font-size:0.84375rem;color:var(--soft);min-width:0}
+.backlog code{font:0.75rem var(--mono);color:var(--faint);flex:none}
+.backlog em{margin-left:auto;flex:none;font:0.6875rem var(--mono);font-style:normal;padding:2px 0.5rem;border-radius:6.1875rem}
 .backlog div{white-space:nowrap;overflow:hidden}
 .backlog em.ok{color:#8be9fd;background:rgba(139,233,253,.1)}.backlog em.you{color:#bd93f9;background:rgba(189,147,249,.14)}.backlog em.no{color:var(--muted);background:rgba(255,255,255,.06)}
-.repos{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
-.repos i{aspect-ratio:1;border-radius:4px;background:rgba(139,233,253,.55)}.repos i.wait{background:rgba(189,147,249,.65)}
-.record{display:grid;gap:7px;padding:12px 14px}
-.record div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.record b{font:500 12px var(--mono);color:var(--faint)}
+.repos{display:grid;grid-template-columns:repeat(10,1fr);gap:0.375rem}
+.repos i{aspect-ratio:1;border-radius:0.25rem;background:rgba(139,233,253,.55)}.repos i.wait{background:rgba(189,147,249,.65)}
+.record{display:grid;gap:0.4375rem;padding:0.75rem 0.875rem}
+.record div{display:grid;grid-template-columns:5.625rem minmax(0,1fr);gap:0.625rem;font-size:0.8125rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.record b{font:500 0.75rem var(--mono);color:var(--faint)}
 @media(max-width:1100px){.uc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.uc{grid-template-columns:minmax(0,1fr)}.uc-card h3{font-size:21px}.uc-card p{font-size:16px}}
+@media(max-width:640px){.uc{grid-template-columns:minmax(0,1fr)}.uc-card h3{font-size:1.3125rem}.uc-card p{font-size:1rem}}

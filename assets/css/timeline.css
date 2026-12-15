@@ -2,47 +2,47 @@
    workflow's id; the facts in small boxes; then the timeline, one row an activity, with thin bars, the wait for a worker
    before them, failures hatched, and each bar's duration beside it; its key; the part of the
    run that has not happened yet is covered, and the cover moves right (12 s, then the status turns to completed). */
-.timeline{--name:150px;font-size:15px}
-.tl-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:4px;padding:18px 24px 16px;border-bottom:1px solid var(--line2);background:#11131b}
+.timeline{--name:9.375rem;font-size:0.9375rem}
+.tl-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;row-gap:0.25rem;padding:1.125rem 1.5rem 1rem;border-bottom:1px solid var(--line2);background:#11131b}
 .tl-head b{grid-area:1/1}.tl-head small{grid-area:2/1}
 .tl-head .tl-state{grid-area:1/2/3/3;align-self:center}
-.tl-head b{font-size:19px;font-weight:550;letter-spacing:-.01em}
-.tl-head small{font:13px var(--mono);color:var(--muted)}
-.tl-state{display:grid;font:500 13px var(--sans)}
-.tl-state em{grid-area:1/1;font-style:normal;display:flex;align-items:center;gap:7px}
-.tl-state em::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tl-head b{font-size:1.1875rem;font-weight:550;letter-spacing:-.01em}
+.tl-head small{font:0.8125rem var(--mono);color:var(--muted)}
+.tl-state{display:grid;font:500 0.8125rem var(--sans)}
+.tl-state em{grid-area:1/1;font-style:normal;display:flex;align-items:center;gap:0.4375rem}
+.tl-state em::before{content:"";width:0.4375rem;height:0.4375rem;border-radius:50%;background:currentColor}
 .tl-state .running{color:#8be9fd;animation:tl-run 12s infinite}
 .tl-state .done{color:#50fa7b;animation:tl-done 12s infinite}
-.tl-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:18px 24px 0}
-.tl-facts div{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font:13.5px var(--mono);color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tl-facts span{display:block;margin-bottom:4px;font:500 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
-.tl-chart{flex:1;margin:18px 24px 24px;padding:14px 16px 12px;border:1px solid var(--line2);border-radius:12px;display:flex;flex-direction:column;justify-content:center}
-.tl-label{font:600 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-.tl-row{display:grid;grid-template-columns:var(--name) minmax(0,1fr);align-items:stretch;min-height:36px}
-.tl-row.axis{min-height:22px}
-.tl-name{align-self:center;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.625rem;padding:1.125rem 1.5rem 0}
+.tl-facts div{border:1px solid var(--line2);border-radius:0.625rem;padding:0.625rem 0.75rem;font:0.84375rem var(--mono);color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-facts span{display:block;margin-bottom:0.25rem;font:500 0.6875rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.tl-chart{flex:1;margin:1.125rem 1.5rem 1.5rem;padding:0.875rem 1rem 0.75rem;border:1px solid var(--line2);border-radius:0.75rem;display:flex;flex-direction:column;justify-content:center}
+.tl-label{font:600 0.71875rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 0.375rem}
+.tl-row{display:grid;grid-template-columns:var(--name) minmax(0,1fr);align-items:stretch;min-height:2.25rem}
+.tl-row.axis{min-height:1.375rem}
+.tl-name{align-self:center;font-size:0.875rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl-lane{position:relative;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%)}
 .axis .tl-lane{background:none}
-.axis span{position:absolute;top:2px;font:11.5px var(--mono);color:var(--faint);transform:translateX(-50%)}
+.axis span{position:absolute;top:2px;font:0.71875rem var(--mono);color:var(--faint);transform:translateX(-50%)}
 .axis span:first-child{transform:none}.axis span.last{right:0;transform:none}
 .tl-body{position:relative}
-.timeline .b{position:absolute;top:50%;height:10px;margin-top:-5px;border-radius:3px;font-style:normal}
-.timeline .b em{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:8px;font:12px var(--mono);font-style:normal;color:var(--soft);white-space:nowrap}
-.timeline .b em.before{left:auto;right:100%;margin:0 8px 0 0}
+.timeline .b{position:absolute;top:50%;height:0.625rem;margin-top:-0.3125rem;border-radius:0.1875rem;font-style:normal}
+.timeline .b em{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:0.5rem;font:0.75rem var(--mono);font-style:normal;color:var(--soft);white-space:nowrap}
+.timeline .b em.before{left:auto;right:100%;margin:0 0.5rem 0 0}
 .b.ok{background:#2ea043}
-.b.fail{background:repeating-linear-gradient(135deg,#ff6e8a 0 4px,rgba(255,110,138,.35) 4px 8px)}
-.b.lost{background:repeating-linear-gradient(135deg,#ffb86c 0 4px,rgba(255,184,108,.35) 4px 8px)}
+.b.fail{background:repeating-linear-gradient(135deg,#ff6e8a 0 0.25rem,rgba(255,110,138,.35) 0.25rem 0.5rem)}
+.b.lost{background:repeating-linear-gradient(135deg,#ffb86c 0 0.25rem,rgba(255,184,108,.35) 0.25rem 0.5rem)}
 .b.wait{background:#4a5062}
 .tl-sweep{position:absolute;inset:0 0 0 var(--name);overflow:hidden;pointer-events:none}
 .tl-sweep i{position:absolute;inset:0;background:var(--band);border-left:2px solid #8be9fd;transform:translateX(100%);animation:tl-sweep 12s linear infinite}
 @keyframes tl-sweep{0%{transform:translateX(0);opacity:1}70%{transform:translateX(100%);opacity:1}71%,100%{transform:translateX(100%);opacity:0}}
 @keyframes tl-run{0%,69%{opacity:1}70%,100%{opacity:0}}@keyframes tl-done{0%,69%{opacity:0}70%,100%{opacity:1}}
-.tl-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;padding-left:var(--name);font:11.5px var(--mono);color:var(--muted)}
-.tl-legend span{display:flex;align-items:center;gap:6px}
-.tl-legend span::before{content:"";width:10px;height:10px;border-radius:2px}
+.tl-legend{display:flex;flex-wrap:wrap;gap:0.375rem 1rem;margin-top:0.75rem;padding-left:var(--name);font:0.71875rem var(--mono);color:var(--muted)}
+.tl-legend span{display:flex;align-items:center;gap:0.375rem}
+.tl-legend span::before{content:"";width:0.625rem;height:0.625rem;border-radius:2px}
 .tl-legend .wait::before{background:#4a5062}.tl-legend .ok::before{background:#2ea043}
-.tl-legend .fail::before{background:repeating-linear-gradient(135deg,#ff6e8a 0 2px,rgba(255,110,138,.35) 2px 4px)}
-.tl-legend .lost::before{background:repeating-linear-gradient(135deg,#ffb86c 0 2px,rgba(255,184,108,.35) 2px 4px)}
-@media(max-width:700px){.timeline{--name:104px}.tl-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.tl-name{font-size:12px}
+.tl-legend .fail::before{background:repeating-linear-gradient(135deg,#ff6e8a 0 2px,rgba(255,110,138,.35) 2px 0.25rem)}
+.tl-legend .lost::before{background:repeating-linear-gradient(135deg,#ffb86c 0 2px,rgba(255,184,108,.35) 2px 0.25rem)}
+@media(max-width:700px){.timeline{--name:6.5rem}.tl-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.tl-name{font-size:0.75rem}
   .timeline .b em{display:none}.tl-legend{padding-left:0}.axis span:not(:first-child):not(.last){display:none}}
 @media(prefers-reduced-motion:reduce){.tl-sweep,.tl-state .running{display:none}.tl-state .done{animation:none}}
