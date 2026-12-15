@@ -21,6 +21,12 @@ The OpenFlask website: plain HTML, CSS and a little JavaScript. This file is the
 - Files that are not part of the site must stay in `.vercelignore`.
 - Commits use the GitHub no-reply address.
 
+## README
+
+The README is the front door, not the manual: what it is, how to try it, where to read more, how to contribute. Keep it to about
+one screen of text plus commands, with no status history, ports, passwords or file-by-file tours. Anything people need to learn
+belongs in the documentation, and a README never holds the only copy of a fact. Names as in this file.
+
 ## Git
 
 - Small commits, one idea each; end an AI-written commit with your `Co-Authored-By` trailer. Do not push unless asked.
