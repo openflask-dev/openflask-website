@@ -1,7 +1,7 @@
 {
   "name": "OpenFlask",
   "short_name": "OpenFlask",
-  "description": "OpenFlask is an open-source platform that brings every coding agent your team uses under one way of working: your pipelines, your checks, your skills.",
+  "description": "OpenFlask is an open-source platform that runs your team's coding agents through the same pipelines, checks and skills.",
   "start_url": "./",
   "display": "browser",
   "background_color": "#07080c",
