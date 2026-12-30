@@ -55,3 +55,8 @@ screenshot fades in inside it in under a second. Nothing else on the page is hel
 The head of `index.html` has the title, description, keywords, robots, theme colour, icons, `site.webmanifest`, Open Graph
 and Twitter cards and structured data. The address-dependent parts (canonical link, `og:url`, the absolute image address,
 `sitemap.xml`, the Sitemap line in `robots.txt`) are filled by `python3 tools/set-site-url.py https://openflask.dev`.
+
+## Licence
+
+[MIT](LICENSE). It does not cover the names and logos of OpenFlask, Embleo and the other companies shown, which belong to their
+owners. The fonts have a licence of their own, in `assets/fonts/`.

@@ -5,6 +5,8 @@ the tabs in the image clickable. Run it again whenever the dashboard changes:
     python3 tools/shoot-dashboard.py            (the product repository is expected at ../openflask, built)
     PRODUCT_DIR=/path/to/openflask python3 tools/shoot-dashboard.py
 
+Look at each picture before you commit it: the chat can show a folder of your computer.
+
 Writes assets/img/dashboard/<tab>.webp (2x) and <tab>-1440.webp (1x), and assets/js/dashboard-tabs.js. Needs google-chrome and Pillow.
 """
 import json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
@@ -36,7 +38,7 @@ def page(view, run):
     return f'http://127.0.0.1:{PORT}/?mock&run={urllib.parse.quote(run)}#{view}'
 
 os.makedirs(OUT, exist_ok=True)
-server = subprocess.Popen(['node', 'scripts/dashboard-preview.mjs'], cwd=PRODUCT, env={**os.environ, 'PREVIEW_ROLE': 'member'},
+server = subprocess.Popen(['node', 'scripts/dev/dashboard-preview.mjs'], cwd=PRODUCT, env={**os.environ, 'PREVIEW_ROLE': 'member'},
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 try:
     for _ in range(400):  # the sample chat server takes a while to start
