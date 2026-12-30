@@ -22,6 +22,8 @@ TABS = ['chat', 'live', 'work', 'workflows', 'schedules', 'queue', 'pipelines', 
 # Chat is the real chat with the preview's sample conversation (it needs opencode installed). It opens on its list of
 # conversations, so the shot clicks the one there first, as a person would; this is where that row sits at 1440 wide.
 CHAT_ROW = [333, 272]
+# Pipelines opens on the overview; the shot opens the standard pipeline, whose steps say more. By its address: a click would leave the mouse on it.
+PIPELINE = "document.getElementById('map-frame').contentWindow.location.hash='standard-pipeline'"
 # Debug mode marks its status line as sample data; the picture leaves that mark out (and nothing else).
 CLEAN = ("const s=document.getElementById('status');const f=()=>{if(s&&s.innerHTML.includes('MOCK DATA · '))"
          "s.innerHTML=s.innerHTML.replace('MOCK DATA · ','')};f();s&&new MutationObserver(f).observe(s,{childList:true,subtree:true});")
@@ -49,7 +51,8 @@ try:
         for view in TABS:
             png = os.path.join(tmp, view + '.png')
             # In real time, not the browser's fast-forwarded clock: the pipeline map and the chat draw in frames of their own.
-            steps = [{'eval': CLEAN}, {'wait': 4000}, {'at': CHAT_ROW}, {'wait': 5000}] if view == 'chat' else [{'eval': CLEAN}, {'wait': 2500}]
+            steps = {'chat': [{'eval': CLEAN}, {'wait': 4000}, {'at': CHAT_ROW}, {'wait': 5000}],
+                     'pipelines': [{'eval': CLEAN}, {'wait': 2500}, {'eval': PIPELINE}, {'wait': 1500}]}.get(view, [{'eval': CLEAN}, {'wait': 2500}])
             subprocess.run(['node', os.path.join(HERE, 'cdp-shot.mjs'), f'http://127.0.0.1:{PORT}/?mock#{view}', png,
                             str(W), str(H), str(SCALE), json.dumps(steps + [{'eval': CLEAN}])], check=True, timeout=180)
             full = Image.open(png).convert('RGB')
